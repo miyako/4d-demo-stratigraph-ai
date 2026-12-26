@@ -42,7 +42,7 @@ Function _attach($site : 4D.Entity; $result : Object) : Object
 	If ($site=Null) || ($result.status#"found")
 		return {success: False; message: "No location to store."}
 	End if
-	$site.geoSource:="OpenStreetMap: "+$result.displayName+" ("+String($result.lat; "0.0000")+", "+String($result.lon; "0.0000")+"); licence "+$result.licence
+	$site.geoSource:="OpenStreetMap: "+$result.displayName+" ("+String($result.lat; "##0.0000")+", "+String($result.lon; "##0.0000")+"); licence "+$result.licence
 	$site.geoRetrievedAt:=$result.retrievedAt
 	var $status : Object:=cs.Db.me.check($site.save(); "site location")
 	If ($status.success#True)

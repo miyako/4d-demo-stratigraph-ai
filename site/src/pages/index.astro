@@ -1,31 +1,19 @@
 ---
-import data from '../data/fieldbook.json';
-
-const relationsFor = (id: string) => ({
-  above: data.relations.filter((r) => r.below === id).map((r) => r.above),
-  below: data.relations.filter((r) => r.above === id).map((r) => r.below),
-});
-const findsByContext = (id: string) => data.finds.filter((f) => f.context === id);
-const siteName = (code: string) => data.sites.find((s) => s.code === code)?.name ?? code;
-const trenchStatusClass = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Stratigraph: {data.project.name}</title>
-    <meta name="description" content="Stratigraph: archaeological field research management demo." />
+    <title>Stratigraph: field research management</title>
+    <meta name="description" content="Stratigraph is a native 4D desktop application for archaeological field records: sites, trenches, contexts, finds, samples and chain of custody." />
     <style>
       :root {
         --paper: #f6f1e7;
         --ink: #2b2620;
-        --muted: #7a6f5f;
+        --muted: #6f6556;
         --line: #d9cdb6;
         --accent: #9a4b2f;
-        --open: #3f7d5c;
-        --closed: #6b6b6b;
-        --planned: #b08a2e;
         --card: #fffaf0;
       }
       @media (prefers-color-scheme: dark) {
@@ -35,193 +23,143 @@ const trenchStatusClass = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
           --muted: #a69a86;
           --line: #3d362c;
           --accent: #e08a63;
-          --open: #7fc29b;
-          --closed: #9a9a9a;
-          --planned: #dcb45c;
           --card: #26221c;
         }
       }
       * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: "Charter", "Georgia", serif;
-        background: var(--paper);
-        color: var(--ink);
-        line-height: 1.5;
-      }
+      body { margin: 0; font-family: "Charter", "Georgia", serif; background: var(--paper); color: var(--ink); line-height: 1.55; }
       header, section, footer { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem; }
       header { padding-top: 3.5rem; }
       .eyebrow { font: 600 0.8rem/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
       h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0.4rem 0 0.6rem; font-weight: 500; }
       h2 { font-size: 1.6rem; font-weight: 500; margin: 0 0 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+      h3 { font-size: 1.05rem; margin: 0 0 0.3rem; font-weight: 600; }
       p.lede { font-size: 1.15rem; max-width: 46rem; color: var(--muted); }
       .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
-      .grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; align-items: start; }
-      @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
-      svg text { font: 12px system-ui, sans-serif; fill: var(--ink); }
-      table { width: 100%; border-collapse: collapse; font: 0.92rem/1.4 system-ui, sans-serif; }
-      th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-      th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
-      .tag { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font: 600 0.72rem/1.6 system-ui, sans-serif; border: 1px solid currentColor; }
-      .open { color: var(--open); } .closed { color: var(--closed); } .planned { color: var(--planned); }
-      .ctx-list { list-style: none; padding: 0; margin: 0; }
-      .ctx-list li { border-bottom: 1px solid var(--line); padding: 0.7rem 0; font: 0.92rem/1.45 system-ui, sans-serif; }
-      .ctx-list strong { font-family: "Charter", Georgia, serif; font-size: 1rem; }
-      .muted { color: var(--muted); }
-      .custody { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; font: 0.85rem system-ui, sans-serif; }
-      .custody span.step { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.5rem; }
-      .custody span.arrow { color: var(--accent); }
-      .report { border-left: 3px solid var(--accent); padding: 0.4rem 0 0.4rem 1rem; margin-bottom: 1rem; }
-      footer { font: 0.82rem system-ui, sans-serif; color: var(--muted); border-top: 1px solid var(--line); }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      @media (max-width: 800px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+      ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+      li { margin: 0.3rem 0; }
+      code { font: 0.88rem ui-monospace, Menlo, monospace; background: var(--line); padding: 0.05rem 0.3rem; border-radius: 4px; }
+      .muted { color: var(--muted); font-size: 0.92rem; }
+      img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+      footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); margin-top: 2rem; }
     </style>
   </head>
   <body>
     <header>
-      <div class="eyebrow">Stratigraph · {data.project.season}</div>
-      <h1>{data.project.name}</h1>
+      <div class="eyebrow">Native 4D desktop application</div>
+      <h1>Stratigraph</h1>
       <p class="lede">
-        A field research record for {data.project.institute}: sites, trenches, stratigraphic contexts,
-        registered finds, sample custody and the excavation reports built from them.
+        Field research records for an archaeological institute: sites and trenches, stratigraphic contexts and the relations
+        between them, finds, samples with chain of custody, and three field documents built from the stored records.
       </p>
-      <p class="muted">Status: {data.project.status} · Project code {data.project.code}</p>
+      <p class="muted">Built with 4D 21.3 LTS. No web server, SQL, Qodly, Write Pro, View Pro or plug-ins.</p>
     </header>
 
     <section>
-      <h2>Site plan</h2>
+      <h2>Workflows</h2>
+      <div class="grid3">
+        <div class="card"><h3>Overview</h3><p class="muted">Counts, open work (contexts awaiting sign-off, samples at the laboratory, empty open trenches, registered finds) and the audit trail. Double-click a work item to open it.</p></div>
+        <div class="card"><h3>Sites</h3><p class="muted">Sites and trenches with a schematic plan. "Locate site" queries OpenStreetMap and caches the result; surveyed coordinates are never replaced.</p></div>
+        <div class="card"><h3>Contexts</h3><p class="muted">Record a context in an open trench, sign it off (which locks its description), revise a signed-off description with a reason, and add an "overlies" relation.</p></div>
+        <div class="card"><h3>Finds</h3><p class="muted">Search, register a find in a signed-off context, match its taxon against GBIF, and search Crossref for literature references.</p></div>
+        <div class="card"><h3>Custody</h3><p class="muted">Collect samples, transfer them (only the current holder can), record analysis at the laboratory, and return them to the archive.</p></div>
+        <div class="card"><h3>Reports</h3><p class="muted">Issue an excavation report, specimen catalogue or custody record, verify its digest, and export to PDF in your Documents folder.</p></div>
+      </div>
+      <p class="muted" style="margin-top:1rem">Also: Settings (light or dark appearance, start page, saved file location) and a guided walkthrough of eight steps on the seeded records.</p>
+    </section>
+
+    <section>
+      <h2>Rules the app enforces</h2>
+      <p class="muted">Each rule runs inside one transaction and is checked by the acceptance tests.</p>
+      <ul>
+        <li>Contexts exist only in open trenches. Codes are unique. Descriptions are at least ten characters.</li>
+        <li>A signed-off description is locked. A later change needs a reason, increments the revision, and keeps the previous text in the audit trail.</li>
+        <li>"Overlies" relations are within one trench, cannot be duplicated, and cannot form a loop.</li>
+        <li>Finds and samples can only come from signed-off contexts in open trenches.</li>
+        <li>Only the current holder can transfer, analyse or return a sample. A repeated transfer request is not recorded twice.</li>
+        <li>Custody events are append-only. A returned sample accepts no further events.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lifecycles</h2>
       <div class="grid2">
         <div class="card">
-          <svg viewBox="0 0 100 80" role="img" aria-label="Schematic plan of trenches at both sites" style="width:100%;height:auto">
-            <rect x="0" y="0" width="100" height="80" fill="none" stroke="var(--line)" />
-            <text x="4" y="8">{siteName('MRV-A')}</text>
-            <text x="4" y="46">{siteName('MRV-B')}</text>
-            {data.trenches.map((t) => (
-              <g>
-                <rect x={t.x} y={t.y} width={t.w} height={t.h}
-                  fill="none" stroke={t.status === 'Open' ? 'var(--open)' : t.status === 'Closed' ? 'var(--closed)' : 'var(--planned)'}
-                  stroke-width="0.6" stroke-dasharray={t.status === 'Planned' ? '1.2 1' : undefined} />
-                <text x={t.x + 1} y={t.y + 3.5}>{t.code}</text>
-              </g>
-            ))}
-          </svg>
-          <p class="muted" style="font-size:0.85rem;margin-top:0.6rem">
-            Schematic, not to scale. Solid outline: open trench. Grey: closed. Dashed: planned.
-          </p>
+          <h3>Trench and context</h3>
+          <p class="muted">Trench: open to closed. Context: recorded to signed-off.</p>
         </div>
         <div class="card">
-          <table>
-            <thead><tr><th>Site</th><th>Coordinates</th><th>Trenches</th></tr></thead>
-            <tbody>
-              {data.sites.map((s) => (
-                <tr>
-                  <td><strong>{s.code}</strong><br />{s.name}</td>
-                  <td class="muted">{s.lat.toFixed(4)}, {s.lng.toFixed(4)}</td>
-                  <td>{s.trenches.join(', ')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <table style="margin-top:1rem">
-            <thead><tr><th>Trench</th><th>Status</th></tr></thead>
-            <tbody>
-              {data.trenches.map((t) => (
-                <tr>
-                  <td>{t.code}</td>
-                  <td><span class={`tag ${trenchStatusClass(t.status)}`}>{t.status}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h3>Find and sample</h3>
+          <p class="muted">Find: registered, catalogued, conserved. Sample: held and at-lab (by transfer), then analysed, then returned.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Stratigraphic relationships</h2>
-      <p class="muted">Each context lists the contexts it sits directly above and below. Order is the record, not a guess: a cut must be later than the fills it contains.</p>
-      <div class="card">
-        <ul class="ctx-list">
-          {data.contexts.map((c) => {
-            const r = relationsFor(c.id);
-            return (
-              <li>
-                <strong>{c.id}</strong> · {c.type} · {c.period} · trench {c.trench}<br />
-                {c.description}<br />
-                <span class="muted">
-                  Above: {r.above.length ? r.above.join(', ') : 'none'} · Below: {r.below.length ? r.below.join(', ') : 'none'}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <h2>Field documents</h2>
+      <p>
+        Three document kinds are issued from persisted records: an <strong>excavation report</strong> (per site), a
+        <strong>specimen catalogue</strong> (per site, with GBIF taxa as notes) and a <strong>sample chain-of-custody record</strong> (per sample).
+      </p>
+      <p class="muted">
+        Each issued document is stored with a SHA-256 digest, numbered per subject and kind, and re-verified when shown.
+        Totals are computed at issue time and not stored. Sample PDFs are in <code>Evidence/pdf/</code>.
+      </p>
     </section>
 
     <section>
-      <h2>Specimen catalogue</h2>
-      <div class="card">
-        <table>
-          <thead><tr><th>Find</th><th>Context</th><th>Category</th><th>Material</th><th>Count</th><th>Weight</th><th>Conservation</th><th>Registered</th></tr></thead>
-          <tbody>
-            {data.finds.map((f) => (
-              <tr>
-                <td><strong>{f.id}</strong></td>
-                <td>{f.context}</td>
-                <td>{f.category}</td>
-                <td>{f.material}</td>
-                <td>{f.count}</td>
-                <td>{f.weightG} g</td>
-                <td>{f.conservation}</td>
-                <td>{f.registered}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2>External services</h2>
+      <ul>
+        <li><strong>GBIF species match</strong>: matches a find's taxon to the backbone (30-day cache).</li>
+        <li><strong>OpenStreetMap Nominatim</strong>: locates a site (30-day cache). One request per user action.</li>
+        <li><strong>Crossref works</strong>: literature references with DOI, title and year (7-day cache).</li>
+      </ul>
+      <p class="muted">Every response is cached with its source and time. If a live call fails, the cached copy is used and labelled stale. With no cache, the failure is shown and nothing is added to the records.</p>
     </section>
 
     <section>
-      <h2>Chain of custody</h2>
-      <div class="card">
-        <table>
-          <thead><tr><th>Sample</th><th>Context</th><th>Kind</th><th>Status</th><th>Custody trail</th></tr></thead>
-          <tbody>
-            {data.samples.map((s) => (
-              <tr>
-                <td><strong>{s.id}</strong></td>
-                <td>{s.context}</td>
-                <td>{s.kind}</td>
-                <td>{s.status}</td>
-                <td>
-                  <div class="custody">
-                    {s.custodyTrail.map((step, i) => (
-                      <>
-                        {i > 0 && <span class="arrow">→</span>}
-                        <span class="step">{step}</span>
-                      </>
-                    ))}
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="muted" style="font-size:0.85rem;margin-bottom:0">Custody entries are appended, never edited. A sample without a receiving step is shown as still in transit.</p>
+      <h2>The app, captured</h2>
+      <p class="muted">Real captures of the running application (4D 21.3 LTS, interpreted mode), one per page, taken with the 4D <code>FORM SCREENSHOT</code> command. Files are in <code>Evidence/gui/</code>.</p>
+      <div class="grid2">
+        <figure style="margin:0"><img src="/screenshots/overview.png" alt="Overview page: open work, counts and audit trail" /><figcaption class="muted">Overview: counts, open work and the audit trail.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/sites.png" alt="Sites page: sites, trenches and the schematic plan" /><figcaption class="muted">Sites: sites, trenches and the schematic plan.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/contexts.png" alt="Contexts page: context list and recording form" /><figcaption class="muted">Contexts: list, sign-off and recording forms.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/finds.png" alt="Finds page: find list and registration form" /><figcaption class="muted">Finds: list, registration and taxon match.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/custody.png" alt="Custody page: samples and custody chain" /><figcaption class="muted">Custody: samples, transfers and analysis.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/reports.png" alt="Reports page: issued documents with SHA-256" /><figcaption class="muted">Reports: issued documents with SHA-256 digests.</figcaption></figure>
       </div>
+      <p class="muted" style="margin-top:1rem">Settings: <img src="/screenshots/settings.png" alt="Settings page" style="max-width:100%;display:block;margin-top:0.5rem" /></p>
     </section>
 
     <section>
-      <h2>Excavation reports</h2>
-      {data.reports.map((r) => (
-        <div class="report">
-          <div class="muted" style="font: 0.8rem system-ui, sans-serif">{r.id} · revision {r.revision} · issued {r.issued}</div>
-          <strong>{r.title}</strong>
-          <p style="margin:0.3rem 0 0">{r.summary}</p>
-        </div>
-      ))}
+      <h2>Verification</h2>
+      <ul>
+        <li>Compile: <code>Evidence/compile.json</code> (success, no errors).</li>
+        <li>Acceptance tests: <code>Evidence/test-results.json</code> (64 of 64 pass on a fresh data file).</li>
+        <li>Reopen check: <code>Evidence/reopen-results.json</code> (7 of 7 pass on the same data file after reopening).</li>
+      </ul>
+      <p class="muted">To reproduce, install 4D 21.3 LTS and run <code>Scripts/test.sh</code>.</p>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <ul>
+        <li>All seven pages were captured as rendered, but none were exercised by clicking or typing. The acceptance tests call the services directly, not the forms.</li>
+        <li>The site plan is schematic: each trench is a bar whose length follows its area. There is no drawn plan with coordinates.</li>
+        <li>The stratigraphic explorer is a text list per trench, not a Harris matrix.</li>
+        <li>There is no demonstration reset. Only an idempotent seed exists.</li>
+        <li>Single-user. Entity stamps guard against stale saves, but no multi-user conflict workflow was built or tested.</li>
+        <li>Open Library is not used. Crossref supplies literature references.</li>
+        <li>Saved searches and dashboard configuration are not implemented. Printed documents use a fixed palette, not the screen theme.</li>
+      </ul>
+      <p class="muted">Full list: <code>docs/LIMITATIONS.md</code>.</p>
     </section>
 
     <footer>
-      Demonstration dataset, synthetic and deterministic. Not an excavation record of any real site. Built as a static site with Astro.
+      Stratigraph is a demonstration application. Its seeded data is synthetic. Source and documentation: <code>README.md</code>, <code>docs/</code>.
     </footer>
   </body>
 </html>

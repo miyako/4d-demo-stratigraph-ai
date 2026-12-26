@@ -188,7 +188,7 @@ Function sequenceText($trench : 4D.Entity) : Text
 	var $lines : Collection:=[]
 	var $ctx : 4D.Entity
 	For each ($ctx; $trench.contexts.orderBy("depth asc"))
-		$lines.push($ctx.code+"  "+$ctx.kind+"  "+String($ctx.depth; "0.00")+" m  "+$ctx.status)
+		$lines.push($ctx.code+"  "+$ctx.kind+"  "+String($ctx.depth; "##0.00")+" m  "+$ctx.status)
 	End for each
 	return $lines.join(Char(Carriage return))
 

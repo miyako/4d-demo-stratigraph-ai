@@ -1,6 +1,7 @@
 # Limitations
 
-- **Interface verified only by a screenshot of the Overview page.** The forms were checked for binding and handler consistency (every `Form.*` binding and every button has a matching property or handler), but the other six pages were not exercised by clicking. The acceptance tests call the services directly, not the form.
+- **Interface captured, not exercised.** All seven pages were captured as rendered (`Evidence/gui/`), but none were clicked or typed into. The acceptance tests call the services directly, not the forms.
+- **Overview audit trail**: long action text is truncated inside its column (list-box truncation).
 - **Site plan is schematic.** The plan is text-based: each trench is a bar whose length follows its area. There is no drawn plan with coordinates.
 - **Stratigraphic explorer is a list.** The sequence is shown as text per trench, not as a Harris-matrix diagram.
 - **No demonstration reset.** Only an idempotent seed exists; there is no reset facility.

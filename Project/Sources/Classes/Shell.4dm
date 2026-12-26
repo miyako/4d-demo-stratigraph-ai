@@ -50,7 +50,7 @@ Class constructor()
 	This.reportInfo:=""
 	This.reportMessage:=""
 	This.settingsMessage:=""
-	This.aboutText:=""
+	This.aboutText:="Stratigraph records sites, trenches, contexts, finds, samples with chain of custody, and issued documents.\r\rThe data file holds every record and the audit trail. Preferences (appearance, start page, saved file location) are stored in the user preferences folder.\r\rThe demonstration data is created once, in an empty data file only. An existing data file is never overwritten."
 
 // --------------------------------------------------------------- events
 Function onFormEvent($event : Object)
@@ -74,7 +74,7 @@ Function start()
 	var $prefs : Object:=cs.Prefs.me.data()
 	This.ddTheme:=This.drop(cs.Theme.me.names(); String($prefs.theme))
 	This.ddLanding:=This.drop(This.pageNames(); This.pageNames()[Num($prefs.landingPage)])
-	This.siteline:="Field research management · demo"
+	This.siteline:="Field research · demo"
 	This.applyTheme()
 	This.reloadAll()
 	This.go(Num($prefs.landingPage)+1)
@@ -308,7 +308,7 @@ Function reloadTrenches()
 	End if
 	var $t : 4D.Entity
 	For each ($t; $site.trenches.orderBy("code asc"))
-		$rows.push({id: $t.ID; code: $t.code; label: $t.label; status: $t.status; contextCount: String($t.contexts.length); sqm: String($t.sqm; "0.0")})
+		$rows.push({id: $t.ID; code: $t.code; label: $t.label; status: $t.status; contextCount: String($t.contexts.length); sqm: String($t.sqm; "##0.0")})
 		var $glyph : Text:="░"
 		If ($t.status="open")
 			$glyph:="█"
@@ -333,7 +333,7 @@ Function siteText($site : 4D.Entity) : Text
 	var $finds : Integer:=ds.Find.query("context.trench.site.ID = :1"; $site.ID).length
 	var $samples : Integer:=ds.Sample.query("context.trench.site.ID = :1"; $site.ID).length
 	var $text : Text:=$site.name+" · "+$site.region+"\r"
-	$text:=$text+"Surveyed reference point: "+String($site.lat; "0.00000")+", "+String($site.lon; "0.00000")+"\r"
+	$text:=$text+"Surveyed reference point: "+String($site.lat; "##0.00000")+", "+String($site.lon; "##0.00000")+"\r"
 	$text:=$text+"Contexts: "+String(ds.Context.query("trench.site.ID = :1"; $site.ID).length)+"   Finds: "+String($finds)+"   Samples: "+String($samples)+"\r\r"
 	$text:=$text+"Location (OpenStreetMap): "+(($site.geoSource#"") ? $site.geoSource : "not yet located")
 	return Replace string($text; "\r"; Char(Carriage return))
@@ -363,7 +363,7 @@ Function reloadContexts()
 	var $rows : Collection:=[]
 	var $c : 4D.Entity
 	For each ($c; cs.ContextService.me.contextsOrdered())
-		$rows.push({id: $c.ID; code: $c.code; kind: $c.kind; depth: String($c.depth; "0.00"); status: $c.status; trench: $c.trench.code; revision: String($c.revision)})
+		$rows.push({id: $c.ID; code: $c.code; kind: $c.kind; depth: String($c.depth; "##0.00"); status: $c.status; trench: $c.trench.code; revision: String($c.revision)})
 	End for each
 	This.contexts:=$rows
 	This.ddCtxTrench:=This.drop(ds.Trench.all().orderBy("code asc").extract("code"); (This.ddCtxTrench#Null) ? This.choice(This.ddCtxTrench) : "")
@@ -378,7 +378,7 @@ Function showContext()
 		This.ddRelLower:=This.drop([]; "")
 		return
 	End if
-	var $text : Text:=$ctx.code+" · "+$ctx.kind+" · depth "+String($ctx.depth; "0.00")+" m\r"
+	var $text : Text:=$ctx.code+" · "+$ctx.kind+" · depth "+String($ctx.depth; "##0.00")+" m\r"
 	$text:=$text+"Trench "+$ctx.trench.code+" ("+$ctx.trench.status+")\r"
 	$text:=$text+"Status: "+$ctx.status+((($ctx.status="signed-off")) ? "  ·  signed off "+$ctx.signedOffAt : "")+"\r"
 	$text:=$text+"Revision "+String($ctx.revision)+"  ·  recorded "+$ctx.recordedAt+"\r\r"+$ctx.description+"\r\r"
@@ -452,7 +452,7 @@ Function showFind()
 		return
 	End if
 	var $text : Text:=$f.code+" · "+$f.category+" · "+$f.material+"\r"
-	$text:=$text+"Context "+$f.context.code+" in "+$f.context.trench.code+"  ·  weight "+String($f.weightG; "0.0")+" g\r"
+	$text:=$text+"Context "+$f.context.code+" in "+$f.context.trench.code+"  ·  weight "+String($f.weightG; "##0.0")+" g\r"
 	$text:=$text+"Registered by "+$f.registeredBy.name+" on "+$f.registeredAt+"\r"
 	$text:=$text+"Status: "+$f.status+"\r"
 	$text:=$text+"Taxon: "+(($f.taxonName#"") ? $f.taxonName : "none recorded")+(($f.gbifKey>0) ? " (GBIF key "+String($f.gbifKey)+")" : "")+"\r\r"
@@ -545,7 +545,7 @@ Function showSample()
 		This.chainText:=""
 		return
 	End if
-	var $text : Text:=$s.sampleNo+" · "+$s.kind+" · "+String($s.weightG; "0.0")+" g\r"
+	var $text : Text:=$s.sampleNo+" · "+$s.kind+" · "+String($s.weightG; "##0.0")+" g\r"
 	$text:=$text+"From context "+$s.context.code+" in "+$s.context.trench.code+"\r"
 	$text:=$text+"Current holder: "+$s.holder.name+"  ·  status "+$s.status+"\r"
 	$text:=$text+"Collected "+$s.collectedAt

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stratigraph brochure</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Charter", Georgia, serif; color: #2b2620; background: #fbf8f1; font-size: 10.5pt; line-height: 1.45; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { font: 600 8pt system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #9a4b2f; }
+  h1 { font-size: 30pt; font-weight: 500; margin: 4mm 0 2mm; }
+  h2 { font-size: 15pt; font-weight: 500; margin: 6mm 0 2mm; border-bottom: 0.5pt solid #d9cdb6; padding-bottom: 1mm; }
+  h3 { font-size: 10.5pt; font-weight: 600; margin: 0 0 1mm; }
+  p { margin: 1.5mm 0; }
+  .lede { font-size: 12pt; color: #5d5446; }
+  .muted { color: #6f6556; font-size: 9pt; }
+  .cols { display: flex; gap: 5mm; }
+  .cols > div { flex: 1; background: #fffaf0; border: 0.5pt solid #d9cdb6; border-radius: 2mm; padding: 3mm; }
+  ul { padding-left: 4mm; margin: 1mm 0; }
+  li { margin: 0.8mm 0; }
+  code { font: 8.5pt Menlo, monospace; background: #efe6d4; padding: 0 1mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; padding: 1.2mm 2mm; border-bottom: 0.5pt solid #d9cdb6; vertical-align: top; }
+  th { color: #6f6556; font-weight: 600; }
+  img { width: 100%; border: 0.5pt solid #d9cdb6; border-radius: 1.5mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="eyebrow">Native 4D desktop application</div>
+  <h1>Stratigraph</h1>
+  <p class="lede">Field research records for an archaeological institute: sites and trenches, stratigraphic contexts and the relations between them, finds, samples with chain of custody, and three field documents built from the stored records.</p>
+  <p class="muted">Built with 4D 21.3 LTS. No web server, SQL, Qodly, Write Pro, View Pro or plug-ins.</p>
+
+  <h2>Workflows</h2>
+  <div class="cols" style="flex-wrap:wrap">
+    <div style="flex:1 1 45%"><h3>Overview</h3><p class="muted">Counts, open work (contexts awaiting sign-off, samples at the laboratory, empty open trenches, registered finds) and the audit trail.</p></div>
+    <div style="flex:1 1 45%"><h3>Sites</h3><p class="muted">Sites and trenches with a schematic plan. Locate a site through OpenStreetMap; the result is cached and surveyed coordinates are never replaced.</p></div>
+    <div style="flex:1 1 45%"><h3>Contexts</h3><p class="muted">Record contexts in open trenches, sign them off (locking the description), revise with a reason, and add "overlies" relations.</p></div>
+    <div style="flex:1 1 45%"><h3>Finds</h3><p class="muted">Register finds in signed-off contexts, match taxa against GBIF, and search Crossref for literature references.</p></div>
+    <div style="flex:1 1 45%"><h3>Custody</h3><p class="muted">Collect samples, transfer them (only the current holder can), record laboratory analysis, and return them to the archive.</p></div>
+    <div style="flex:1 1 45%"><h3>Reports</h3><p class="muted">Issue an excavation report, specimen catalogue or custody record; verify its digest; export to PDF.</p></div>
+  </div>
+  <p class="muted">Also: Settings (light or dark appearance, start page, saved file location) and a guided walkthrough of eight steps on the seeded records.</p>
+</section>
+
+<section class="page">
+  <h2>Rules the app enforces</h2>
+  <p class="muted">Each rule runs inside one transaction and is checked by the acceptance tests.</p>
+  <ul>
+    <li>Contexts exist only in open trenches. Codes are unique. Descriptions are at least ten characters.</li>
+    <li>A signed-off description is locked. A later change needs a reason, increments the revision, and keeps the previous text in the audit trail.</li>
+    <li>"Overlies" relations stay within one trench, cannot be duplicated, and cannot form a loop.</li>
+    <li>Finds and samples can only come from signed-off contexts in open trenches.</li>
+    <li>Only the current holder can transfer, analyse or return a sample. A repeated transfer request is not recorded twice.</li>
+    <li>Custody events are append-only. A returned sample accepts no further events.</li>
+  </ul>
+
+  <h2>Field documents</h2>
+  <p>Three document kinds are issued from persisted records: an <strong>excavation report</strong> (per site), a <strong>specimen catalogue</strong> (per site, with GBIF taxa as notes) and a <strong>sample chain-of-custody record</strong> (per sample).</p>
+  <p class="muted">Each issued document is stored with a SHA-256 digest, numbered per subject and kind, and re-verified when shown. Totals are computed at issue time, not stored.</p>
+
+  <h2>External services</h2>
+  <ul>
+    <li><strong>GBIF species match</strong> for find taxa (30-day cache).</li>
+    <li><strong>OpenStreetMap Nominatim</strong> to locate sites (30-day cache; one request per user action).</li>
+    <li><strong>Crossref works</strong> for literature references (7-day cache).</li>
+  </ul>
+  <p class="muted">Every response is cached with its source and time. If a live call fails, the cached copy is used and labelled stale; with no cache, the failure is shown and nothing is added to the records.</p>
+
+  <h2>Verification</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th><th>Evidence</th></tr>
+    <tr><td>Compile (4D 21.3 LTS)</td><td>Success, no errors</td><td><code>Evidence/compile.json</code></td></tr>
+    <tr><td>Acceptance tests, fresh data file</td><td>64 of 64 pass</td><td><code>Evidence/test-results.json</code></td></tr>
+    <tr><td>Reopen check, same data file</td><td>7 of 7 pass</td><td><code>Evidence/reopen-results.json</code></td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>The app, as captured</h2>
+  <div style="display:flex;gap:4mm">
+    <div style="flex:1"><img src="../Evidence/gui/overview.png" alt="Overview page" /><p class="muted">Overview: counts, open work and the audit trail.</p></div>
+    <div style="flex:1"><img src="../Evidence/gui/sites.png" alt="Sites page" /><p class="muted">Sites: sites, trenches and the schematic plan.</p></div>
+  </div>
+  <p class="muted">Captured from the running application. Further pages are in <code>Evidence/gui/</code>.</p>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>All seven pages were captured as rendered, but none were exercised by clicking or typing. The acceptance tests call the services directly, not the forms.</li>
+    <li>The site plan is schematic, not drawn to coordinates. The stratigraphic explorer is a text list per trench, not a Harris matrix.</li>
+    <li>There is no demonstration reset (only an idempotent seed). The app is single-user.</li>
+    <li>Saved searches and dashboard configuration are not implemented. Printed documents use a fixed palette.</li>
+  </ul>
+  <p class="muted">Full list: <code>docs/LIMITATIONS.md</code>. Stratigraph is a demonstration application; its seeded data is synthetic.</p>
+</section>
+
+</body>
+</html>

@@ -1841,7 +1841,7 @@
 						{
 							"name": "lb_custody_c0",
 							"dataSource": "This.seq",
-							"width": 50,
+							"width": 40,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1854,7 +1854,7 @@
 						{
 							"name": "lb_custody_c1",
 							"dataSource": "This.action",
-							"width": 110,
+							"width": 100,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1867,7 +1867,7 @@
 						{
 							"name": "lb_custody_c2",
 							"dataSource": "This.from",
-							"width": 150,
+							"width": 120,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1880,7 +1880,7 @@
 						{
 							"name": "lb_custody_c3",
 							"dataSource": "This.to",
-							"width": 150,
+							"width": 120,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1906,7 +1906,7 @@
 						{
 							"name": "lb_custody_c5",
 							"dataSource": "This.at",
-							"width": 50,
+							"width": 130,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
