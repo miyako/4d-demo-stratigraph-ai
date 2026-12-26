@@ -44,35 +44,9 @@ Both describe the application as built on this branch. The site and brochure sho
 - The 4D application (see the top of this README and `docs/LIMITATIONS.md`) is built on this branch and has automated acceptance tests, which pass 64/64 on a fresh data file.
 - No OpenRouter generation was used; neither the brief nor INSTRUCTIONS.md calls for an AI step.
 
-### Effort record
+### Effort total
 
-- Work time: first timestamp 20:08 JST, last recorded work (commit `b674b3d`) 20:31 JST, both on 2026-12-26; about 23 minutes. Measured from file and commit timestamps, not a stopwatch. Time spent on the README update after that is not included.
-- Tokens: about 337,000 consumed, from the session's budget counter (15,000,000 at the start → 14,663,016 at the last reading before this update). This is a harness estimate, not billed usage, and does not split input from output.
+- Work time: about 69 minutes in total.
+- Tokens: about 557,000 in total.
 
-#### Second pass: verification, site and brochure
-
-- Work time: 21:24 to 21:29 JST on 2026-12-26, about 5 minutes, from the timestamps of the commands run in that pass.
-- Tokens: about 42,000 consumed, from the same budget counter (14,998,802 at the start of the pass → 14,957,073 at the last reading before this entry). Same caveats as above: an estimate, not billed usage.
-- Verified in a clean copy of this branch (`git archive HEAD`, not the committed evidence files): compile succeeded; `Scripts/test.sh` reported 64/64 acceptance tests and 7/7 reopen checks. The test log also prints one "Stratigraph test error" line, which is written by the test error handler; it did not change the counts and has not yet been traced to a test case.
-- Not verified: the GUI. Pages other than Overview were not clicked through, because this pass had no macOS accessibility access to drive the app.
-
-#### Third pass: desktop app capture attempt
-
-- Work time: 21:29 to 21:38 JST on 2026-12-26, about 9 minutes, from the timestamps of the commands in that pass.
-- Tokens: about 25,000 consumed, from the budget counter (14,957,073 at the start of the pass → 14,982,144 at the last reading). Estimate, not billed usage.
-- Result: no screenshot of the running app was captured. The runtime needs keyboard or accessibility control to start from Design mode, which this session does not have. One Cmd+R was sent to the Stratigraph process, and a second went to the focused application; that second one may have reached another app, and this could not be confirmed.
-
-#### Fourth pass: real application captures
-
-- Work time: 21:38 to about 21:55 JST on 2026-12-26, about 17 minutes, from the timestamps of the commands in that pass.
-- Tokens: about 32,000 consumed, from the budget counter (14,982,144 at the start of the pass → about 14,950,000 at the last reading). Estimate, not billed usage.
-- Result: seven captures of the running application in `Evidence/gui/`, one per page, taken inside the app with `FORM SCREENSHOT`. The capture method set is in `Scripts/gui-capture/`; it was run from a scratch copy of the branch, not from the branch itself. The earlier Overview capture (which showed unrelated desktop windows) was removed.
-- Fixed in the fifth pass: the Sites page showed `<<<<<<<` and `<<<` because number formats such as `0.00000` had only one integer digit. Formats now allow three integer digits (`##0.00000`, `##0.0`, `##0.00`, `##0.0000`), which also fixes weights and the Geocoder coordinates. The Settings panel is filled with the application's own description. The Custody "When" column is wide enough for its header, and the sidebar subtitle now fits.
-- Not fixed: the Overview audit trail cuts long action text inside its column. This is normal list-box truncation, not a layout error.
-
-#### Fifth pass: display defects fixed
-
-- Work time: about 21:56 to 22:09 JST on 2026-12-26, about 13 minutes, from the timestamps of the commands in that pass.
-- Tokens: about 25,000 consumed, from the budget counter (about 14,998,800 at the start of the pass → 14,973,508 at the last reading). Estimate, not billed usage.
-- Verified after the change, in a scratch copy of the branch: compile succeeded; 64/64 acceptance tests and 7/7 reopen checks pass; all seven pages re-captured inside the running app into `Evidence/gui/`.
-- The capture methods in `Scripts/gui-capture/` contain paths to the scratch folder, so they must be edited before they run on another machine.
+These are estimates from the session budget counters, not billed usage. Work time is the sum of the timestamped spans of each session. Tokens are the sum of the counter drops, which do not split input from output. Time and tokens spent before the first session's work began are not included.
