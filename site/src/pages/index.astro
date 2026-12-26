@@ -1,0 +1,227 @@
+---
+import data from '../data/fieldbook.json';
+
+const relationsFor = (id: string) => ({
+  above: data.relations.filter((r) => r.below === id).map((r) => r.above),
+  below: data.relations.filter((r) => r.above === id).map((r) => r.below),
+});
+const findsByContext = (id: string) => data.finds.filter((f) => f.context === id);
+const siteName = (code: string) => data.sites.find((s) => s.code === code)?.name ?? code;
+const trenchStatusClass = (s: string) => s.toLowerCase().replace(/\s+/g, '-');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stratigraph: {data.project.name}</title>
+    <meta name="description" content="Stratigraph: archaeological field research management demo." />
+    <style>
+      :root {
+        --paper: #f6f1e7;
+        --ink: #2b2620;
+        --muted: #7a6f5f;
+        --line: #d9cdb6;
+        --accent: #9a4b2f;
+        --open: #3f7d5c;
+        --closed: #6b6b6b;
+        --planned: #b08a2e;
+        --card: #fffaf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1d1a16;
+          --ink: #efe6d4;
+          --muted: #a69a86;
+          --line: #3d362c;
+          --accent: #e08a63;
+          --open: #7fc29b;
+          --closed: #9a9a9a;
+          --planned: #dcb45c;
+          --card: #26221c;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Charter", "Georgia", serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      header, section, footer { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem; }
+      header { padding-top: 3.5rem; }
+      .eyebrow { font: 600 0.8rem/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+      h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0.4rem 0 0.6rem; font-weight: 500; }
+      h2 { font-size: 1.6rem; font-weight: 500; margin: 0 0 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+      p.lede { font-size: 1.15rem; max-width: 46rem; color: var(--muted); }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+      .grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; align-items: start; }
+      @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+      svg text { font: 12px system-ui, sans-serif; fill: var(--ink); }
+      table { width: 100%; border-collapse: collapse; font: 0.92rem/1.4 system-ui, sans-serif; }
+      th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+      .tag { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font: 600 0.72rem/1.6 system-ui, sans-serif; border: 1px solid currentColor; }
+      .open { color: var(--open); } .closed { color: var(--closed); } .planned { color: var(--planned); }
+      .ctx-list { list-style: none; padding: 0; margin: 0; }
+      .ctx-list li { border-bottom: 1px solid var(--line); padding: 0.7rem 0; font: 0.92rem/1.45 system-ui, sans-serif; }
+      .ctx-list strong { font-family: "Charter", Georgia, serif; font-size: 1rem; }
+      .muted { color: var(--muted); }
+      .custody { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; font: 0.85rem system-ui, sans-serif; }
+      .custody span.step { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.5rem; }
+      .custody span.arrow { color: var(--accent); }
+      .report { border-left: 3px solid var(--accent); padding: 0.4rem 0 0.4rem 1rem; margin-bottom: 1rem; }
+      footer { font: 0.82rem system-ui, sans-serif; color: var(--muted); border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">Stratigraph · {data.project.season}</div>
+      <h1>{data.project.name}</h1>
+      <p class="lede">
+        A field research record for {data.project.institute}: sites, trenches, stratigraphic contexts,
+        registered finds, sample custody and the excavation reports built from them.
+      </p>
+      <p class="muted">Status: {data.project.status} · Project code {data.project.code}</p>
+    </header>
+
+    <section>
+      <h2>Site plan</h2>
+      <div class="grid2">
+        <div class="card">
+          <svg viewBox="0 0 100 80" role="img" aria-label="Schematic plan of trenches at both sites" style="width:100%;height:auto">
+            <rect x="0" y="0" width="100" height="80" fill="none" stroke="var(--line)" />
+            <text x="4" y="8">{siteName('MRV-A')}</text>
+            <text x="4" y="46">{siteName('MRV-B')}</text>
+            {data.trenches.map((t) => (
+              <g>
+                <rect x={t.x} y={t.y} width={t.w} height={t.h}
+                  fill="none" stroke={t.status === 'Open' ? 'var(--open)' : t.status === 'Closed' ? 'var(--closed)' : 'var(--planned)'}
+                  stroke-width="0.6" stroke-dasharray={t.status === 'Planned' ? '1.2 1' : undefined} />
+                <text x={t.x + 1} y={t.y + 3.5}>{t.code}</text>
+              </g>
+            ))}
+          </svg>
+          <p class="muted" style="font-size:0.85rem;margin-top:0.6rem">
+            Schematic, not to scale. Solid outline: open trench. Grey: closed. Dashed: planned.
+          </p>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Site</th><th>Coordinates</th><th>Trenches</th></tr></thead>
+            <tbody>
+              {data.sites.map((s) => (
+                <tr>
+                  <td><strong>{s.code}</strong><br />{s.name}</td>
+                  <td class="muted">{s.lat.toFixed(4)}, {s.lng.toFixed(4)}</td>
+                  <td>{s.trenches.join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <table style="margin-top:1rem">
+            <thead><tr><th>Trench</th><th>Status</th></tr></thead>
+            <tbody>
+              {data.trenches.map((t) => (
+                <tr>
+                  <td>{t.code}</td>
+                  <td><span class={`tag ${trenchStatusClass(t.status)}`}>{t.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stratigraphic relationships</h2>
+      <p class="muted">Each context lists the contexts it sits directly above and below. Order is the record, not a guess: a cut must be later than the fills it contains.</p>
+      <div class="card">
+        <ul class="ctx-list">
+          {data.contexts.map((c) => {
+            const r = relationsFor(c.id);
+            return (
+              <li>
+                <strong>{c.id}</strong> · {c.type} · {c.period} · trench {c.trench}<br />
+                {c.description}<br />
+                <span class="muted">
+                  Above: {r.above.length ? r.above.join(', ') : 'none'} · Below: {r.below.length ? r.below.join(', ') : 'none'}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Specimen catalogue</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Find</th><th>Context</th><th>Category</th><th>Material</th><th>Count</th><th>Weight</th><th>Conservation</th><th>Registered</th></tr></thead>
+          <tbody>
+            {data.finds.map((f) => (
+              <tr>
+                <td><strong>{f.id}</strong></td>
+                <td>{f.context}</td>
+                <td>{f.category}</td>
+                <td>{f.material}</td>
+                <td>{f.count}</td>
+                <td>{f.weightG} g</td>
+                <td>{f.conservation}</td>
+                <td>{f.registered}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chain of custody</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Sample</th><th>Context</th><th>Kind</th><th>Status</th><th>Custody trail</th></tr></thead>
+          <tbody>
+            {data.samples.map((s) => (
+              <tr>
+                <td><strong>{s.id}</strong></td>
+                <td>{s.context}</td>
+                <td>{s.kind}</td>
+                <td>{s.status}</td>
+                <td>
+                  <div class="custody">
+                    {s.custodyTrail.map((step, i) => (
+                      <>
+                        {i > 0 && <span class="arrow">→</span>}
+                        <span class="step">{step}</span>
+                      </>
+                    ))}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted" style="font-size:0.85rem;margin-bottom:0">Custody entries are appended, never edited. A sample without a receiving step is shown as still in transit.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Excavation reports</h2>
+      {data.reports.map((r) => (
+        <div class="report">
+          <div class="muted" style="font: 0.8rem system-ui, sans-serif">{r.id} · revision {r.revision} · issued {r.issued}</div>
+          <strong>{r.title}</strong>
+          <p style="margin:0.3rem 0 0">{r.summary}</p>
+        </div>
+      ))}
+    </section>
+
+    <footer>
+      Demonstration dataset, synthetic and deterministic. Not an excavation record of any real site. Built as a static site with Astro.
+    </footer>
+  </body>
+</html>
