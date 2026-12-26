@@ -303,7 +303,7 @@
 		{
 			"name": "offline: a cached copy is used and labelled as stale",
 			"passed": true,
-			"detail": "Live service unavailable (No response from 127.0.0.1:9.); showing the copy retrieved 2026-12-26T20:28:22."
+			"detail": "Live service unavailable (No response from 127.0.0.1:9.); showing the copy retrieved 2026-12-26T20:31:02."
 		},
 		{
 			"name": "preferences: the chosen appearance is saved and read back",
