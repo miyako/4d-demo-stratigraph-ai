@@ -1,0 +1,165 @@
+---
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stratigraph: field research management</title>
+    <meta name="description" content="Stratigraph is a native 4D desktop application for archaeological field records: sites, trenches, contexts, finds, samples and chain of custody." />
+    <style>
+      :root {
+        --paper: #f6f1e7;
+        --ink: #2b2620;
+        --muted: #6f6556;
+        --line: #d9cdb6;
+        --accent: #9a4b2f;
+        --card: #fffaf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1d1a16;
+          --ink: #efe6d4;
+          --muted: #a69a86;
+          --line: #3d362c;
+          --accent: #e08a63;
+          --card: #26221c;
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Charter", "Georgia", serif; background: var(--paper); color: var(--ink); line-height: 1.55; }
+      header, section, footer { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem; }
+      header { padding-top: 3.5rem; }
+      .eyebrow { font: 600 0.8rem/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+      h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0.4rem 0 0.6rem; font-weight: 500; }
+      h2 { font-size: 1.6rem; font-weight: 500; margin: 0 0 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+      h3 { font-size: 1.05rem; margin: 0 0 0.3rem; font-weight: 600; }
+      p.lede { font-size: 1.15rem; max-width: 46rem; color: var(--muted); }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+      .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      @media (max-width: 800px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+      ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+      li { margin: 0.3rem 0; }
+      code { font: 0.88rem ui-monospace, Menlo, monospace; background: var(--line); padding: 0.05rem 0.3rem; border-radius: 4px; }
+      .muted { color: var(--muted); font-size: 0.92rem; }
+      img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+      footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="eyebrow">Native 4D desktop application</div>
+      <h1>Stratigraph</h1>
+      <p class="lede">
+        Field research records for an archaeological institute: sites and trenches, stratigraphic contexts and the relations
+        between them, finds, samples with chain of custody, and three field documents built from the stored records.
+      </p>
+      <p class="muted">Built with 4D 21.3 LTS. No web server, SQL, Qodly, Write Pro, View Pro or plug-ins.</p>
+    </header>
+
+    <section>
+      <h2>Workflows</h2>
+      <div class="grid3">
+        <div class="card"><h3>Overview</h3><p class="muted">Counts, open work (contexts awaiting sign-off, samples at the laboratory, empty open trenches, registered finds) and the audit trail. Double-click a work item to open it.</p></div>
+        <div class="card"><h3>Sites</h3><p class="muted">Sites and trenches with a schematic plan. "Locate site" queries OpenStreetMap and caches the result; surveyed coordinates are never replaced.</p></div>
+        <div class="card"><h3>Contexts</h3><p class="muted">Record a context in an open trench, sign it off (which locks its description), revise a signed-off description with a reason, and add an "overlies" relation.</p></div>
+        <div class="card"><h3>Finds</h3><p class="muted">Search, register a find in a signed-off context, match its taxon against GBIF, and search Crossref for literature references.</p></div>
+        <div class="card"><h3>Custody</h3><p class="muted">Collect samples, transfer them (only the current holder can), record analysis at the laboratory, and return them to the archive.</p></div>
+        <div class="card"><h3>Reports</h3><p class="muted">Issue an excavation report, specimen catalogue or custody record, verify its digest, and export to PDF in your Documents folder.</p></div>
+      </div>
+      <p class="muted" style="margin-top:1rem">Also: Settings (light or dark appearance, start page, saved file location) and a guided walkthrough of eight steps on the seeded records.</p>
+    </section>
+
+    <section>
+      <h2>Rules the app enforces</h2>
+      <p class="muted">Each rule runs inside one transaction and is checked by the acceptance tests.</p>
+      <ul>
+        <li>Contexts exist only in open trenches. Codes are unique. Descriptions are at least ten characters.</li>
+        <li>A signed-off description is locked. A later change needs a reason, increments the revision, and keeps the previous text in the audit trail.</li>
+        <li>"Overlies" relations are within one trench, cannot be duplicated, and cannot form a loop.</li>
+        <li>Finds and samples can only come from signed-off contexts in open trenches.</li>
+        <li>Only the current holder can transfer, analyse or return a sample. A repeated transfer request is not recorded twice.</li>
+        <li>Custody events are append-only. A returned sample accepts no further events.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lifecycles</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>Trench and context</h3>
+          <p class="muted">Trench: open to closed. Context: recorded to signed-off.</p>
+        </div>
+        <div class="card">
+          <h3>Find and sample</h3>
+          <p class="muted">Find: registered, catalogued, conserved. Sample: held and at-lab (by transfer), then analysed, then returned.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Field documents</h2>
+      <p>
+        Three document kinds are issued from persisted records: an <strong>excavation report</strong> (per site), a
+        <strong>specimen catalogue</strong> (per site, with GBIF taxa as notes) and a <strong>sample chain-of-custody record</strong> (per sample).
+      </p>
+      <p class="muted">
+        Each issued document is stored with a SHA-256 digest, numbered per subject and kind, and re-verified when shown.
+        Totals are computed at issue time and not stored. Sample PDFs are in <code>Evidence/pdf/</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>External services</h2>
+      <ul>
+        <li><strong>GBIF species match</strong>: matches a find's taxon to the backbone (30-day cache).</li>
+        <li><strong>OpenStreetMap Nominatim</strong>: locates a site (30-day cache). One request per user action.</li>
+        <li><strong>Crossref works</strong>: literature references with DOI, title and year (7-day cache).</li>
+      </ul>
+      <p class="muted">Every response is cached with its source and time. If a live call fails, the cached copy is used and labelled stale. With no cache, the failure is shown and nothing is added to the records.</p>
+    </section>
+
+    <section>
+      <h2>The app, captured</h2>
+      <p class="muted">Real captures of the running application (4D 21.3 LTS, interpreted mode), one per page, taken with the 4D <code>FORM SCREENSHOT</code> command. Files are in <code>Evidence/gui/</code>.</p>
+      <div class="grid2">
+        <figure style="margin:0"><img src="/screenshots/overview.png" alt="Overview page: open work, counts and audit trail" /><figcaption class="muted">Overview: counts, open work and the audit trail.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/sites.png" alt="Sites page: sites, trenches and the schematic plan" /><figcaption class="muted">Sites: sites, trenches and the schematic plan.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/contexts.png" alt="Contexts page: context list and recording form" /><figcaption class="muted">Contexts: list, sign-off and recording forms.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/finds.png" alt="Finds page: find list and registration form" /><figcaption class="muted">Finds: list, registration and taxon match.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/custody.png" alt="Custody page: samples and custody chain" /><figcaption class="muted">Custody: samples, transfers and analysis.</figcaption></figure>
+        <figure style="margin:0"><img src="/screenshots/reports.png" alt="Reports page: issued documents with SHA-256" /><figcaption class="muted">Reports: issued documents with SHA-256 digests.</figcaption></figure>
+      </div>
+      <p class="muted" style="margin-top:1rem">Settings: <img src="/screenshots/settings.png" alt="Settings page" style="max-width:100%;display:block;margin-top:0.5rem" /></p>
+    </section>
+
+    <section>
+      <h2>Verification</h2>
+      <ul>
+        <li>Compile: <code>Evidence/compile.json</code> (success, no errors).</li>
+        <li>Acceptance tests: <code>Evidence/test-results.json</code> (64 of 64 pass on a fresh data file).</li>
+        <li>Reopen check: <code>Evidence/reopen-results.json</code> (7 of 7 pass on the same data file after reopening).</li>
+      </ul>
+      <p class="muted">To reproduce, install 4D 21.3 LTS and run <code>Scripts/test.sh</code>.</p>
+    </section>
+
+    <section>
+      <h2>Limitations</h2>
+      <ul>
+        <li>All seven pages were captured as rendered, but none were exercised by clicking or typing. The acceptance tests call the services directly, not the forms.</li>
+        <li>The site plan is schematic: each trench is a bar whose length follows its area. There is no drawn plan with coordinates.</li>
+        <li>The stratigraphic explorer is a text list per trench, not a Harris matrix.</li>
+        <li>There is no demonstration reset. Only an idempotent seed exists.</li>
+        <li>Single-user. Entity stamps guard against stale saves, but no multi-user conflict workflow was built or tested.</li>
+        <li>Open Library is not used. Crossref supplies literature references.</li>
+        <li>Saved searches and dashboard configuration are not implemented. Printed documents use a fixed palette, not the screen theme.</li>
+      </ul>
+      <p class="muted">Full list: <code>docs/LIMITATIONS.md</code>.</p>
+    </section>
+
+    <footer>
+      Stratigraph is a demonstration application. Its seeded data is synthetic. Source and documentation: <code>README.md</code>, <code>docs/</code>.
+    </footer>
+  </body>
+</html>

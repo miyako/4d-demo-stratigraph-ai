@@ -1,0 +1,62 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 515,
+	"height": 20,
+	"windowTitle": "Stratigraph",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"c1": {
+					"type": "input",
+					"left": 0,
+					"top": 4,
+					"width": 300,
+					"height": 12,
+					"dataSource": "Form.docNo",
+					"fontSize": 8,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#66726D",
+					"multiline": "no"
+				},
+				"pageLabel": {
+					"type": "input",
+					"left": 300,
+					"top": 4,
+					"width": 215,
+					"height": 12,
+					"dataSource": "Form.pageLabel",
+					"fontSize": 8,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#66726D",
+					"multiline": "no"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 20,
+	"markerBreak": 20,
+	"markerFooter": 20
+}

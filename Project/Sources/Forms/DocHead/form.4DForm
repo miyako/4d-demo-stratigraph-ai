@@ -1,0 +1,125 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 515,
+	"height": 104,
+	"windowTitle": "Stratigraph",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"rule": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 515,
+					"height": 0,
+					"borderRadius": 0,
+					"stroke": "#1E2A26",
+					"fill": "transparent"
+				},
+				"title": {
+					"type": "input",
+					"left": 0,
+					"top": 8,
+					"width": 515,
+					"height": 26,
+					"dataSource": "Form.title",
+					"fontSize": 18,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"fontWeight": "bold",
+					"multiline": "no"
+				},
+				"number": {
+					"type": "input",
+					"left": 0,
+					"top": 40,
+					"width": 300,
+					"height": 16,
+					"dataSource": "Form.number",
+					"fontSize": 11,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"fontWeight": "bold",
+					"multiline": "no"
+				},
+				"meta": {
+					"type": "input",
+					"left": 0,
+					"top": 58,
+					"width": 515,
+					"height": 14,
+					"dataSource": "Form.meta",
+					"fontSize": 9,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#66726D",
+					"multiline": "no"
+				},
+				"subject": {
+					"type": "input",
+					"left": 0,
+					"top": 74,
+					"width": 515,
+					"height": 14,
+					"dataSource": "Form.subject",
+					"fontSize": 10,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"multiline": "no"
+				},
+				"pageLabel": {
+					"type": "input",
+					"left": 300,
+					"top": 40,
+					"width": 215,
+					"height": 16,
+					"dataSource": "Form.pageLabel",
+					"fontSize": 9,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#66726D",
+					"multiline": "no"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 104,
+	"markerBreak": 104,
+	"markerFooter": 104
+}

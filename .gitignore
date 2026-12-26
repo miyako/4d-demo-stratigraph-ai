@@ -1,0 +1,7 @@
+userPreferences.*/
+Project/DerivedData/
+Project/Sources/*.noindex/
+*.noindex/
+Data/
+.DS_Store
+Libraries/

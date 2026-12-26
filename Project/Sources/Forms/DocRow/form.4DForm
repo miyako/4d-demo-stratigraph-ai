@@ -1,0 +1,96 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 515,
+	"height": 20,
+	"windowTitle": "Stratigraph",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"c1": {
+					"type": "input",
+					"left": 0,
+					"top": 3,
+					"width": 150,
+					"height": 14,
+					"dataSource": "Form.c1",
+					"fontSize": 9,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"multiline": "no"
+				},
+				"c2": {
+					"type": "input",
+					"left": 152,
+					"top": 3,
+					"width": 150,
+					"height": 14,
+					"dataSource": "Form.c2",
+					"fontSize": 9,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"multiline": "no"
+				},
+				"c3": {
+					"type": "input",
+					"left": 304,
+					"top": 3,
+					"width": 120,
+					"height": 14,
+					"dataSource": "Form.c3",
+					"fontSize": 9,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"multiline": "no"
+				},
+				"c4": {
+					"type": "input",
+					"left": 426,
+					"top": 3,
+					"width": 89,
+					"height": 14,
+					"dataSource": "Form.c4",
+					"fontSize": 9,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"stroke": "#1E2A26",
+					"multiline": "no"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 20,
+	"markerBreak": 20,
+	"markerFooter": 20
+}

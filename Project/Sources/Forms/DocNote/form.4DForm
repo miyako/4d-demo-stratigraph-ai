@@ -1,0 +1,46 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"width": 515,
+	"height": 34,
+	"windowTitle": "Stratigraph",
+	"destination": "detailScreen",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"c1": {
+					"type": "input",
+					"left": 0,
+					"top": 2,
+					"width": 515,
+					"height": 30,
+					"dataSource": "Form.c1",
+					"fontSize": 8,
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fill": "transparent",
+					"scrollbarVertical": "hidden",
+					"wordwrap": "normal",
+					"stroke": "#66726D",
+					"multiline": "yes"
+				}
+			}
+		}
+	],
+	"markerHeader": 0,
+	"markerBody": 34,
+	"markerBreak": 34,
+	"markerFooter": 34
+}
