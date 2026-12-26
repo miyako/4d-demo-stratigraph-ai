@@ -16,5 +16,5 @@ Published as a private artifact: https://claude.ai/artifact/B1jG5d7VtbPwQgVaCUQ9
 
 ### Effort record
 
-- Work time: about 20:05 to 20:10 JST on 2026-12-26 (measured from the first timestamp this session took; earlier setup time is not included).
+- Work time: about 20:05 to 20:07 JST on 2026-12-26 (measured from the first timestamp this session took; earlier setup time is not included).
 - Tokens: about 96k of context budget consumed, as reported by the session's budget counter (15,000,000 → 14,903,558). This is an estimate, not billed usage.
