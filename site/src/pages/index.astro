@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang="en">
@@ -124,14 +125,14 @@
       <h2>The app, captured</h2>
       <p class="muted">Real captures of the running application (4D 21.3 LTS, interpreted mode), one per page, taken with the 4D <code>FORM SCREENSHOT</code> command. Files are in <code>Evidence/gui/</code>.</p>
       <div class="grid2">
-        <figure style="margin:0"><img src="/screenshots/overview.png" alt="Overview page: open work, counts and audit trail" /><figcaption class="muted">Overview: counts, open work and the audit trail.</figcaption></figure>
-        <figure style="margin:0"><img src="/screenshots/sites.png" alt="Sites page: sites, trenches and the schematic plan" /><figcaption class="muted">Sites: sites, trenches and the schematic plan.</figcaption></figure>
-        <figure style="margin:0"><img src="/screenshots/contexts.png" alt="Contexts page: context list and recording form" /><figcaption class="muted">Contexts: list, sign-off and recording forms.</figcaption></figure>
-        <figure style="margin:0"><img src="/screenshots/finds.png" alt="Finds page: find list and registration form" /><figcaption class="muted">Finds: list, registration and taxon match.</figcaption></figure>
-        <figure style="margin:0"><img src="/screenshots/custody.png" alt="Custody page: samples and custody chain" /><figcaption class="muted">Custody: samples, transfers and analysis.</figcaption></figure>
-        <figure style="margin:0"><img src="/screenshots/reports.png" alt="Reports page: issued documents with SHA-256" /><figcaption class="muted">Reports: issued documents with SHA-256 digests.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}screenshots/overview.png`} alt="Overview page: open work, counts and audit trail" /><figcaption class="muted">Overview: counts, open work and the audit trail.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}screenshots/sites.png`} alt="Sites page: sites, trenches and the schematic plan" /><figcaption class="muted">Sites: sites, trenches and the schematic plan.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}screenshots/contexts.png`} alt="Contexts page: context list and recording form" /><figcaption class="muted">Contexts: list, sign-off and recording forms.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}screenshots/finds.png`} alt="Finds page: find list and registration form" /><figcaption class="muted">Finds: list, registration and taxon match.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}screenshots/custody.png`} alt="Custody page: samples and custody chain" /><figcaption class="muted">Custody: samples, transfers and analysis.</figcaption></figure>
+        <figure style="margin:0"><img src={`${base}screenshots/reports.png`} alt="Reports page: issued documents with SHA-256" /><figcaption class="muted">Reports: issued documents with SHA-256 digests.</figcaption></figure>
       </div>
-      <p class="muted" style="margin-top:1rem">Settings: <img src="/screenshots/settings.png" alt="Settings page" style="max-width:100%;display:block;margin-top:0.5rem" /></p>
+      <p class="muted" style="margin-top:1rem">Settings: <img src={`${base}screenshots/settings.png`} alt="Settings page" style="max-width:100%;display:block;margin-top:0.5rem" /></p>
     </section>
 
     <section>
