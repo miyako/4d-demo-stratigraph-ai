@@ -41,12 +41,11 @@ Published as a private artifact: https://claude.ai/artifact/B1jG5d7VtbPwQgVaCUQ9
 
 ### Scope and limitations
 
-- The brief and INSTRUCTIONS.md describe a native 4D desktop application. That application is **not** built in this pass. Only the Astro showcase site was produced.
-- The site is static. It does not call GBIF, OpenStreetMap, Open Library or Crossref; those integrations are not implemented.
-- No OpenRouter image or text generation was used, because the brief does not call for AI-generated graphics.
-- No automated tests were written.
+- The Astro site is static and unchanged in this branch. It does not call GBIF, OpenStreetMap or Crossref; the live integrations are in the 4D application, not the site.
+- The 4D application (see the top of this README and `docs/LIMITATIONS.md`) is built on this branch and has automated acceptance tests, which pass 64/64 on a fresh data file.
+- No OpenRouter generation was used; neither the brief nor INSTRUCTIONS.md calls for an AI step.
 
 ### Effort record
 
-- Work time: about 20:05 to 20:07 JST on 2026-12-26 (measured from the first timestamp this session took; earlier setup time is not included).
-- Tokens: about 96k of context budget consumed, as reported by the session's budget counter (15,000,000 → 14,903,558). This is an estimate, not billed usage.
+- Work time: first timestamp 20:08 JST, last recorded work (commit `b674b3d`) 20:31 JST, both on 2026-12-26; about 23 minutes. Measured from file and commit timestamps, not a stopwatch. Time spent on the README update after that is not included.
+- Tokens: about 337,000 consumed, from the session's budget counter (15,000,000 at the start → 14,663,016 at the last reading before this update). This is a harness estimate, not billed usage, and does not split input from output.
