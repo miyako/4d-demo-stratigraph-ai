@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="Stratigraph" uuid="B0000000000000000000000000000000" collation_locale="en-gb">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Site" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0010002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0010003000000000000000000000000" type="10" limiting_length="120" never_null="true" id="3"/>
+		<field name="region" uuid="F0010004000000000000000000000000" type="10" limiting_length="80" never_null="true" id="4"/>
+		<field name="country" uuid="F0010005000000000000000000000000" type="10" limiting_length="2" never_null="true" id="5"/>
+		<field name="lat" uuid="F0010006000000000000000000000000" type="6" never_null="true" id="6"/>
+		<field name="lon" uuid="F0010007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<field name="status" uuid="F0010008000000000000000000000000" type="10" limiting_length="16" never_null="true" id="8"/>
+		<field name="geoSource" uuid="F0010009000000000000000000000000" type="10" limiting_length="200" never_null="true" id="9"/>
+		<field name="geoRetrievedAt" uuid="F0010010000000000000000000000000" type="10" limiting_length="32" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="Trench" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="siteID" uuid="F0020002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="code" uuid="F0020003000000000000000000000000" type="10" limiting_length="16" unique="true" never_null="true" id="3"/>
+		<field name="label" uuid="F0020004000000000000000000000000" type="10" limiting_length="80" never_null="true" id="4"/>
+		<field name="status" uuid="F0020005000000000000000000000000" type="10" limiting_length="16" never_null="true" id="5"/>
+		<field name="openedDate" uuid="F0020006000000000000000000000000" type="8" never_null="true" id="6"/>
+		<field name="sqm" uuid="F0020007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="Context" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="trenchID" uuid="F0030002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="code" uuid="F0030003000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="3"/>
+		<field name="kind" uuid="F0030004000000000000000000000000" type="10" limiting_length="16" never_null="true" id="4"/>
+		<field name="depth" uuid="F0030005000000000000000000000000" type="6" never_null="true" id="5"/>
+		<field name="description" uuid="F0030006000000000000000000000000" type="14" never_null="true" id="6"/>
+		<field name="status" uuid="F0030007000000000000000000000000" type="10" limiting_length="16" never_null="true" id="7"/>
+		<field name="revision" uuid="F0030008000000000000000000000000" type="4" never_null="true" id="8"/>
+		<field name="recordedAt" uuid="F0030009000000000000000000000000" type="10" limiting_length="32" never_null="true" id="9"/>
+		<field name="signedOffAt" uuid="F0030010000000000000000000000000" type="10" limiting_length="32" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="Researcher" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="code" uuid="F0040002000000000000000000000000" type="10" limiting_length="12" unique="true" never_null="true" id="2"/>
+		<field name="name" uuid="F0040003000000000000000000000000" type="10" limiting_length="80" never_null="true" id="3"/>
+		<field name="role" uuid="F0040004000000000000000000000000" type="10" limiting_length="40" never_null="true" id="4"/>
+		<field name="institution" uuid="F0040005000000000000000000000000" type="10" limiting_length="120" never_null="true" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="Find" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="contextID" uuid="F0050002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="code" uuid="F0050003000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="3"/>
+		<field name="category" uuid="F0050004000000000000000000000000" type="10" limiting_length="40" never_null="true" id="4"/>
+		<field name="material" uuid="F0050005000000000000000000000000" type="10" limiting_length="40" never_null="true" id="5"/>
+		<field name="description" uuid="F0050006000000000000000000000000" type="14" never_null="true" id="6"/>
+		<field name="taxonName" uuid="F0050007000000000000000000000000" type="10" limiting_length="120" never_null="true" id="7"/>
+		<field name="gbifKey" uuid="F0050008000000000000000000000000" type="4" never_null="true" id="8"/>
+		<field name="weightG" uuid="F0050009000000000000000000000000" type="6" never_null="true" id="9"/>
+		<field name="status" uuid="F0050010000000000000000000000000" type="10" limiting_length="16" never_null="true" id="10"/>
+		<field name="registeredAt" uuid="F0050011000000000000000000000000" type="10" limiting_length="32" never_null="true" id="11"/>
+		<field name="registeredByID" uuid="F0050012000000000000000000000000" type="4" never_null="true" id="12"/>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="Reference" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="findID" uuid="F0060002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="source" uuid="F0060003000000000000000000000000" type="10" limiting_length="40" never_null="true" id="3"/>
+		<field name="externalId" uuid="F0060004000000000000000000000000" type="10" limiting_length="200" never_null="true" id="4"/>
+		<field name="title" uuid="F0060005000000000000000000000000" type="10" limiting_length="300" never_null="true" id="5"/>
+		<field name="year" uuid="F0060006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="retrievedAt" uuid="F0060007000000000000000000000000" type="10" limiting_length="32" never_null="true" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<table name="Sample" uuid="A0070000000000000000000000000000" id="7">
+		<field name="ID" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="contextID" uuid="F0070002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="sampleNo" uuid="F0070003000000000000000000000000" type="10" limiting_length="20" unique="true" never_null="true" id="3"/>
+		<field name="kind" uuid="F0070004000000000000000000000000" type="10" limiting_length="24" never_null="true" id="4"/>
+		<field name="status" uuid="F0070005000000000000000000000000" type="10" limiting_length="16" never_null="true" id="5"/>
+		<field name="holderID" uuid="F0070006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="weightG" uuid="F0070007000000000000000000000000" type="6" never_null="true" id="7"/>
+		<field name="collectedAt" uuid="F0070008000000000000000000000000" type="10" limiting_length="32" never_null="true" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
+	</table>
+	<table name="CustodyEvent" uuid="A0080000000000000000000000000000" id="8">
+		<field name="ID" uuid="F0080001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="sampleID" uuid="F0080002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="seq" uuid="F0080003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="action" uuid="F0080004000000000000000000000000" type="10" limiting_length="16" never_null="true" id="4"/>
+		<field name="fromID" uuid="F0080005000000000000000000000000" type="4" id="5"/>
+		<field name="toID" uuid="F0080006000000000000000000000000" type="4" id="6"/>
+		<field name="location" uuid="F0080007000000000000000000000000" type="10" limiting_length="120" never_null="true" id="7"/>
+		<field name="at" uuid="F0080008000000000000000000000000" type="10" limiting_length="32" never_null="true" id="8"/>
+		<field name="requestKey" uuid="F0080009000000000000000000000000" type="10" limiting_length="64" never_null="true" id="9"/>
+		<field name="note" uuid="F0080010000000000000000000000000" type="14" never_null="true" id="10"/>
+		<primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
+	</table>
+	<table name="ContextRelation" uuid="A0090000000000000000000000000000" id="9">
+		<field name="ID" uuid="F0090001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="upperID" uuid="F0090002000000000000000000000000" type="4" never_null="true" id="2"/>
+		<field name="lowerID" uuid="F0090003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<field name="recordedAt" uuid="F0090004000000000000000000000000" type="10" limiting_length="32" never_null="true" id="4"/>
+		<primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
+	</table>
+	<table name="Report" uuid="A0100000000000000000000000000000" id="10">
+		<field name="ID" uuid="F0100001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="docNo" uuid="F0100002000000000000000000000000" type="10" limiting_length="24" unique="true" never_null="true" id="2"/>
+		<field name="kind" uuid="F0100003000000000000000000000000" type="10" limiting_length="32" never_null="true" id="3"/>
+		<field name="siteID" uuid="F0100004000000000000000000000000" type="4" never_null="true" id="4"/>
+		<field name="subject" uuid="F0100005000000000000000000000000" type="10" limiting_length="24" never_null="true" id="5"/>
+		<field name="version" uuid="F0100006000000000000000000000000" type="4" never_null="true" id="6"/>
+		<field name="issuedAt" uuid="F0100007000000000000000000000000" type="10" limiting_length="32" never_null="true" id="7"/>
+		<field name="contentHash" uuid="F0100008000000000000000000000000" type="10" limiting_length="64" never_null="true" id="8"/>
+		<field name="payload" uuid="F0100009000000000000000000000000" type="14" never_null="true" id="9"/>
+		<primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
+	</table>
+	<table name="Counter" uuid="A0110000000000000000000000000000" id="11">
+		<field name="ID" uuid="F0110001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="key" uuid="F0110002000000000000000000000000" type="10" limiting_length="32" unique="true" never_null="true" id="2"/>
+		<field name="value" uuid="F0110003000000000000000000000000" type="4" never_null="true" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0110001000000000000000000000000"/>
+	</table>
+	<table name="AuditEvent" uuid="A0120000000000000000000000000000" id="12">
+		<field name="ID" uuid="F0120001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="entity" uuid="F0120002000000000000000000000000" type="10" limiting_length="24" never_null="true" id="2"/>
+		<field name="entityRef" uuid="F0120003000000000000000000000000" type="10" limiting_length="40" never_null="true" id="3"/>
+		<field name="action" uuid="F0120004000000000000000000000000" type="10" limiting_length="32" never_null="true" id="4"/>
+		<field name="detail" uuid="F0120005000000000000000000000000" type="14" never_null="true" id="5"/>
+		<field name="at" uuid="F0120006000000000000000000000000" type="10" limiting_length="32" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0120001000000000000000000000000"/>
+	</table>
+	<table name="ApiCache" uuid="A0130000000000000000000000000000" id="13">
+		<field name="ID" uuid="F0130001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="cacheKey" uuid="F0130002000000000000000000000000" type="10" limiting_length="200" unique="true" never_null="true" id="2"/>
+		<field name="source" uuid="F0130003000000000000000000000000" type="10" limiting_length="200" never_null="true" id="3"/>
+		<field name="retrievedAt" uuid="F0130004000000000000000000000000" type="10" limiting_length="32" never_null="true" id="4"/>
+		<field name="fetchedSec" uuid="F0130005000000000000000000000000" type="4" never_null="true" id="5"/>
+		<field name="body" uuid="F0130006000000000000000000000000" type="14" never_null="true" id="6"/>
+		<primary_key field_name="ID" field_uuid="F0130001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="site" name_1toN="trenches" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0020002000000000000000000000000" name="siteID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Site"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="trench" name_1toN="contexts" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0030002000000000000000000000000" name="trenchID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="context" name_1toN="finds" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050002000000000000000000000000" name="contextID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="registeredBy" name_1toN="registrations" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0050012000000000000000000000000" name="registeredByID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Researcher"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0050000000000000000000000000000" name_Nto1="find" name_1toN="references" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0060002000000000000000000000000" name="findID">
+				<table_ref uuid="A0060000000000000000000000000000" name="Reference"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0060000000000000000000000000000" name_Nto1="context" name_1toN="samples" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070002000000000000000000000000" name="contextID">
+				<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0070000000000000000000000000000" name_Nto1="holder" name_1toN="heldSamples" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070006000000000000000000000000" name="holderID">
+				<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Researcher"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0080000000000000000000000000000" name_Nto1="sample" name_1toN="custody" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0080002000000000000000000000000" name="sampleID">
+				<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0090000000000000000000000000000" name_Nto1="fromHolder" name_1toN="transfersFrom" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0080005000000000000000000000000" name="fromID">
+				<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Researcher"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0100000000000000000000000000000" name_Nto1="toHolder" name_1toN="transfersTo" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0080006000000000000000000000000" name="toID">
+				<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0040001000000000000000000000000" name="ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="Researcher"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0110000000000000000000000000000" name_Nto1="upper" name_1toN="relationsAsUpper" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090002000000000000000000000000" name="upperID">
+				<table_ref uuid="A0090000000000000000000000000000" name="ContextRelation"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0120000000000000000000000000000" name_Nto1="lower" name_1toN="relationsAsLower" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090003000000000000000000000000" name="lowerID">
+				<table_ref uuid="A0090000000000000000000000000000" name="ContextRelation"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0130000000000000000000000000000" name_Nto1="site" name_1toN="reports" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100004000000000000000000000000" name="siteID">
+				<table_ref uuid="A0100000000000000000000000000000" name="Report"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Site"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Site"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0010002000000000000000000000000" type="7">
+		<field_ref uuid="F0010002000000000000000000000000" name="code">
+			<table_ref uuid="A0010000000000000000000000000000" name="Site"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0010008000000000000000000000000" type="7">
+		<field_ref uuid="F0010008000000000000000000000000" name="status">
+			<table_ref uuid="A0010000000000000000000000000000" name="Site"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020002000000000000000000000000" type="3">
+		<field_ref uuid="F0020002000000000000000000000000" name="siteID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020003000000000000000000000000" type="7">
+		<field_ref uuid="F0020003000000000000000000000000" name="code">
+			<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020005000000000000000000000000" type="7">
+		<field_ref uuid="F0020005000000000000000000000000" name="status">
+			<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020006000000000000000000000000" type="7">
+		<field_ref uuid="F0020006000000000000000000000000" name="openedDate">
+			<table_ref uuid="A0020000000000000000000000000000" name="Trench"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030002000000000000000000000000" type="3">
+		<field_ref uuid="F0030002000000000000000000000000" name="trenchID">
+			<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030003000000000000000000000000" type="7">
+		<field_ref uuid="F0030003000000000000000000000000" name="code">
+			<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030004000000000000000000000000" type="7">
+		<field_ref uuid="F0030004000000000000000000000000" name="kind">
+			<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030007000000000000000000000000" type="7">
+		<field_ref uuid="F0030007000000000000000000000000" name="status">
+			<table_ref uuid="A0030000000000000000000000000000" name="Context"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="Researcher"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040002000000000000000000000000" type="7">
+		<field_ref uuid="F0040002000000000000000000000000" name="code">
+			<table_ref uuid="A0040000000000000000000000000000" name="Researcher"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050002000000000000000000000000" type="3">
+		<field_ref uuid="F0050002000000000000000000000000" name="contextID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050003000000000000000000000000" type="7">
+		<field_ref uuid="F0050003000000000000000000000000" name="code">
+			<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050004000000000000000000000000" type="7">
+		<field_ref uuid="F0050004000000000000000000000000" name="category">
+			<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050010000000000000000000000000" type="7">
+		<field_ref uuid="F0050010000000000000000000000000" name="status">
+			<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050012000000000000000000000000" type="3">
+		<field_ref uuid="F0050012000000000000000000000000" name="registeredByID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Find"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Reference"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060002000000000000000000000000" type="3">
+		<field_ref uuid="F0060002000000000000000000000000" name="findID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Reference"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="7">
+		<field_ref uuid="F0070001000000000000000000000000" name="ID">
+			<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070002000000000000000000000000" type="3">
+		<field_ref uuid="F0070002000000000000000000000000" name="contextID">
+			<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070003000000000000000000000000" type="7">
+		<field_ref uuid="F0070003000000000000000000000000" name="sampleNo">
+			<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070004000000000000000000000000" type="7">
+		<field_ref uuid="F0070004000000000000000000000000" name="kind">
+			<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070005000000000000000000000000" type="7">
+		<field_ref uuid="F0070005000000000000000000000000" name="status">
+			<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070006000000000000000000000000" type="3">
+		<field_ref uuid="F0070006000000000000000000000000" name="holderID">
+			<table_ref uuid="A0070000000000000000000000000000" name="Sample"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0080001000000000000000000000000" type="7">
+		<field_ref uuid="F0080001000000000000000000000000" name="ID">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080002000000000000000000000000" type="3">
+		<field_ref uuid="F0080002000000000000000000000000" name="sampleID">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080003000000000000000000000000" type="7">
+		<field_ref uuid="F0080003000000000000000000000000" name="seq">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080004000000000000000000000000" type="7">
+		<field_ref uuid="F0080004000000000000000000000000" name="action">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080005000000000000000000000000" type="3">
+		<field_ref uuid="F0080005000000000000000000000000" name="fromID">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080006000000000000000000000000" type="3">
+		<field_ref uuid="F0080006000000000000000000000000" name="toID">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080008000000000000000000000000" type="7">
+		<field_ref uuid="F0080008000000000000000000000000" name="at">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080009000000000000000000000000" type="7">
+		<field_ref uuid="F0080009000000000000000000000000" name="requestKey">
+			<table_ref uuid="A0080000000000000000000000000000" name="CustodyEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090001000000000000000000000000" type="7">
+		<field_ref uuid="F0090001000000000000000000000000" name="ID">
+			<table_ref uuid="A0090000000000000000000000000000" name="ContextRelation"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090002000000000000000000000000" type="3">
+		<field_ref uuid="F0090002000000000000000000000000" name="upperID">
+			<table_ref uuid="A0090000000000000000000000000000" name="ContextRelation"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090003000000000000000000000000" type="3">
+		<field_ref uuid="F0090003000000000000000000000000" name="lowerID">
+			<table_ref uuid="A0090000000000000000000000000000" name="ContextRelation"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0100001000000000000000000000000" type="7">
+		<field_ref uuid="F0100001000000000000000000000000" name="ID">
+			<table_ref uuid="A0100000000000000000000000000000" name="Report"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0100002000000000000000000000000" type="7">
+		<field_ref uuid="F0100002000000000000000000000000" name="docNo">
+			<table_ref uuid="A0100000000000000000000000000000" name="Report"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100003000000000000000000000000" type="7">
+		<field_ref uuid="F0100003000000000000000000000000" name="kind">
+			<table_ref uuid="A0100000000000000000000000000000" name="Report"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100004000000000000000000000000" type="3">
+		<field_ref uuid="F0100004000000000000000000000000" name="siteID">
+			<table_ref uuid="A0100000000000000000000000000000" name="Report"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100005000000000000000000000000" type="7">
+		<field_ref uuid="F0100005000000000000000000000000" name="subject">
+			<table_ref uuid="A0100000000000000000000000000000" name="Report"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0110001000000000000000000000000" type="7">
+		<field_ref uuid="F0110001000000000000000000000000" name="ID">
+			<table_ref uuid="A0110000000000000000000000000000" name="Counter"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0110002000000000000000000000000" type="7">
+		<field_ref uuid="F0110002000000000000000000000000" name="key">
+			<table_ref uuid="A0110000000000000000000000000000" name="Counter"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0120001000000000000000000000000" type="7">
+		<field_ref uuid="F0120001000000000000000000000000" name="ID">
+			<table_ref uuid="A0120000000000000000000000000000" name="AuditEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0120004000000000000000000000000" type="7">
+		<field_ref uuid="F0120004000000000000000000000000" name="action">
+			<table_ref uuid="A0120000000000000000000000000000" name="AuditEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0120006000000000000000000000000" type="7">
+		<field_ref uuid="F0120006000000000000000000000000" name="at">
+			<table_ref uuid="A0120000000000000000000000000000" name="AuditEvent"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0130001000000000000000000000000" type="7">
+		<field_ref uuid="F0130001000000000000000000000000" name="ID">
+			<table_ref uuid="A0130000000000000000000000000000" name="ApiCache"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0130002000000000000000000000000" type="7">
+		<field_ref uuid="F0130002000000000000000000000000" name="cacheKey">
+			<table_ref uuid="A0130000000000000000000000000000" name="ApiCache"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0130005000000000000000000000000" type="7">
+		<field_ref uuid="F0130005000000000000000000000000" name="fetchedSec">
+			<table_ref uuid="A0130000000000000000000000000000" name="ApiCache"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="false"/>
+	</base_extra>
+</base>

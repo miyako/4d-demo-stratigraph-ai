@@ -1,0 +1,42 @@
+{
+	"results": [
+		{
+			"name": "reopen: context count unchanged",
+			"passed": true,
+			"detail": "20"
+		},
+		{
+			"name": "reopen: find count unchanged",
+			"passed": true,
+			"detail": "14"
+		},
+		{
+			"name": "reopen: custody event count unchanged",
+			"passed": true,
+			"detail": "11"
+		},
+		{
+			"name": "reopen: returned sample still returned and closed",
+			"passed": true,
+			"detail": "SMP-2026-0002"
+		},
+		{
+			"name": "reopen: issued report still matches its digest",
+			"passed": true,
+			"detail": "RPT-2026-0001"
+		},
+		{
+			"name": "reopen: a second seed run changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "reopen: context count still unchanged after seeding",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"total": 7,
+	"passed": 7
+}

@@ -1,0 +1,328 @@
+{
+	"results": [
+		{
+			"name": "seed: one transaction creates the demonstration data",
+			"passed": true,
+			"detail": "Demonstration data created: 3 sites, 6 trenches, 19 contexts, 14 finds, 4 samples."
+		},
+		{
+			"name": "seed: 3 sites, 6 trenches, 4 researchers",
+			"passed": true,
+			"detail": "6"
+		},
+		{
+			"name": "seed: 19 contexts and 17 relations",
+			"passed": true,
+			"detail": "19"
+		},
+		{
+			"name": "seed: 14 finds, 4 samples, 9 custody events, 3 references",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "seed: running it again changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "integrity: context codes are unique",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "integrity: no relation closes a loop or crosses trenches",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "integrity: every find lies in a signed-off context",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "integrity: each sample's holder is the holder named by its last custody event",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "integrity: custody sequence numbers run 1..n without gaps",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "calc: total find weight is 221.2 g across 14 finds",
+			"passed": true,
+			"detail": "221.2"
+		},
+		{
+			"name": "calc: sample weight for the site is 1,202.8 g (CRN)",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: four samples were collected, one custody event each",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: 3 contexts recorded and awaiting sign-off",
+			"passed": true,
+			"detail": "3"
+		},
+		{
+			"name": "search: 'hearth' finds the two hearth contexts",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "search: status filter returns the recorded contexts",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "search: taxon term finds the cattle rib",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "search: category filter combines with the term",
+			"passed": true,
+			"detail": "3"
+		},
+		{
+			"name": "stratigraphy: a relation that closes a loop is refused",
+			"passed": true,
+			"detail": "Refused: SU-101 already lies above SU-103 through the existing sequence, so this relation would create a loop."
+		},
+		{
+			"name": "stratigraphy: a relation across trenches is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "stratigraphy: a context cannot overlie itself",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "stratigraphy: an existing relation is not added twice",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "stratigraphy: contexts cannot be recorded in a closed trench",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "stratigraphy: a valid context is recorded in an open trench",
+			"passed": true,
+			"detail": "Context SU-310 recorded in MFD-T2."
+		},
+		{
+			"name": "stratigraphy: a duplicate context code is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "stratigraphy: a description shorter than ten characters is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "sign-off: a signed-off context keeps its signature when signed again",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "sign-off: repeating it is recognised and changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "revision: a signed-off description cannot change without a reason",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "revision: a recorded revision increments the revision number",
+			"passed": true,
+			"detail": "2 · SU-310 description saved (revision 2)."
+		},
+		{
+			"name": "revision: the previous text is kept in the audit trail",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "finds: registration in an unsigned context is refused",
+			"passed": true,
+			"detail": "SU-104 is not signed off yet. Sign off the context before registering its finds."
+		},
+		{
+			"name": "finds: the same registration repeated is not recorded twice",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "finds: a find number used in another context is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "finds: an unknown category is refused",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "finds: a conserved find cannot be catalogued again",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "finds: registered -> catalogued -> conserved in order",
+			"passed": true,
+			"detail": "F-2026-0104 is now catalogued. | F-2026-0104 is now conserved."
+		},
+		{
+			"name": "transaction: a failed unit of work leaves no partial record",
+			"passed": true,
+			"detail": "Deliberate failure after a write."
+		},
+		{
+			"name": "duplicate: a repeated transfer with the same request key is not recorded again",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "custody: only the current holder can pass a sample on",
+			"passed": true,
+			"detail": "Refused: SMP-2026-0004 is held by Priya Lindqvist, not by Elena Varga. Only the holder can pass it on."
+		},
+		{
+			"name": "custody: analysis is refused for a sample that is not at the laboratory",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "custody: a sample at the laboratory is held by the analyst",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "custody: analysis by the holder moves the sample to analysed",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "custody: an analysed sample returns to the archive and is closed",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "custody: a returned sample accepts no further custody events",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "overview: four trenches are open",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "report: an excavation report is issued and numbered",
+			"passed": true,
+			"detail": "RPT-2026-0001"
+		},
+		{
+			"name": "report: the stored content matches its SHA-256 digest",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "report: category counts in the report equal the finds at the site",
+			"passed": true,
+			"detail": "7"
+		},
+		{
+			"name": "report: a second issue gets the next version and a new number",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "report: the specimen catalogue notes the GBIF taxon with its key",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "report: the custody record lists every event of SMP-2026-0003",
+			"passed": true,
+			"detail": "4"
+		},
+		{
+			"name": "pdf: an excavation report exports to a PDF file",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "pdf: a custody record exports to a PDF file",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "gbif: the recorded match parses to Bos taurus, accepted species",
+			"passed": true,
+			"detail": "Bos taurus"
+		},
+		{
+			"name": "gbif: a no-match response is reported as not-matched",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "crossref: the recorded search yields two titled references with years",
+			"passed": true,
+			"detail": "2"
+		},
+		{
+			"name": "osm: the recorded place parses to coordinates near 51.18 N, -1.83 E",
+			"passed": true,
+			"detail": "51.1788293"
+		},
+		{
+			"name": "osm: an empty answer is reported as not-found",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "offline: with no network and no cache the failure is reported, not hidden",
+			"passed": true,
+			"detail": "No response from 127.0.0.1:9. No cached copy exists yet, so nothing was added."
+		},
+		{
+			"name": "offline: a cached copy is used and labelled as stale",
+			"passed": true,
+			"detail": "Live service unavailable (No response from 127.0.0.1:9.); showing the copy retrieved 2026-12-26T20:28:22."
+		},
+		{
+			"name": "preferences: the chosen appearance is saved and read back",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "appearance: light and dark palettes differ in their page colour",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "tour: the guided walkthrough has eight steps",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"total": 64,
+	"passed": 64,
+	"version": "2103"
+}

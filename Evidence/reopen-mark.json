@@ -1,0 +1,8 @@
+{
+	"contexts": 20,
+	"finds": 14,
+	"events": 11,
+	"returnedSample": "SMP-2026-0002",
+	"report": "RPT-2026-0001",
+	"contextsBeforeTests": 19
+}
