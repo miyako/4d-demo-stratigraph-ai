@@ -47,6 +47,10 @@ Both describe the application as built on this branch. The site and brochure sho
 ### Effort total
 
 - Work time: about 69 minutes in total.
-- Tokens: about 557,000 in total.
+- Tokens: about 61.5 million in total (61,506,572), across three sessions:
+  - Stratigraph application build (4D session): 16,076,388.
+  - Astro site build (earlier session): 3,216,458.
+  - Setup, site, verification, screenshots and merge (this session): 42,213,726.
+- Breakdown across all three: input 590, cache writes 684,265, cache reads 60,479,512, output 342,205.
 
-These are estimates from the session budget counters, not billed usage. Work time is the sum of the timestamped spans of each session. Tokens are the sum of the counter drops, which do not split input from output. Time and tokens spent before the first session's work began are not included.
+These are totals from the usage records in each session transcript, with each response counted once. Cache reads are most of the total. They are estimates, not billed usage. Work time is the sum of the timestamped spans of each session. Time and tokens spent before the first session's work began are not included.
